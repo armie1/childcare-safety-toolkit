@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Childcare Safety Toolkit</title>
+  <meta name="description" content="Free, offline tools to keep children safe in daycare: staff ratio checker and attendance headcount." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Childcare Safety Toolkit</h1>
+      <p class="tagline">Fast safety checks for the room — supervision ratios &amp; headcount. Works offline.</p>
+    </div>
+  </header>
+
+  <nav class="tabs wrap" role="tablist" aria-label="Tools">
+    <button class="tab" data-tab="ratio" role="tab" aria-selected="true">Ratio Guard</button>
+    <button class="tab" data-tab="attendance" role="tab" aria-selected="false">Attendance</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- ── Ratio Guard ─────────────────────────────────────────────── -->
+    <section id="ratio" class="panel" role="tabpanel">
+      <div class="summary" id="ratio-summary" aria-live="polite">
+        <span class="summary-status" id="overall-status">—</span>
+        <span class="summary-detail" id="overall-detail">Add the children and staff present in each group.</span>
+      </div>
+
+      <div id="groups"></div>
+
+      <details class="settings">
+        <summary>Edit ratios for your center</summary>
+        <p class="hint">
+          Legal ratios differ by country and state/province. Replace these starting defaults with
+          the limits your license requires. One adult per <em>N</em> children.
+        </p>
+        <div id="ratio-editor"></div>
+        <button class="btn ghost" id="reset-ratios">Reset to example defaults</button>
+      </details>
+    </section>
+
+    <!-- ── Attendance ──────────────────────────────────────────────── -->
+    <section id="attendance" class="panel" role="tabpanel" hidden>
+      <div class="summary">
+        <span class="summary-status ok" id="present-count">0</span>
+        <span class="summary-detail"><span id="present-label">present</span> · <span id="total-count">0</span> on the roster</span>
+      </div>
+      <form id="add-child" class="add-row">
+        <input id="child-name" type="text" placeholder="Child's name" autocomplete="off" aria-label="Child's name" />
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <ul id="roster" class="roster"></ul>
+      <p class="hint">Tap a name to mark present / absent. Do a headcount after every transition.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><strong>An aid, not a rule.</strong> Always follow the supervision ratios and safety rules
+    required by your licensing authority. Data stays on this device.</p>
+    <p><a href="https://github.com/">Open source · MIT</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
